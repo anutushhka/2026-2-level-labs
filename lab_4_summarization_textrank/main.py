@@ -45,6 +45,12 @@ class Sentence:
             text (str): Text of the sentence.
             position (int): Position of the sentence in the text.
         """
+        if not isinstance(text, str):
+            raise IncorrectArgumentError("Text must be a string")
+
+        if not isinstance(position, int):
+            raise IncorrectArgumentError("Position must be an integer")
+
         self._text = text
         self._position = position
         self._preprocessed = ()
@@ -62,7 +68,7 @@ class Sentence:
               otherwise False.
         """
         if not isinstance(other, Sentence):
-            return False
+            raise IncorrectArgumentError("Other must be a Sentence")
         return self._text == other._text and self._position == other._position
 
     def __hash__(self) -> int:
@@ -126,6 +132,13 @@ class Sentence:
         Args:
             encoded_sentence (EncodedSentence): Encoded sequence of integers.
         """
+        if not isinstance(encoded_sentence, tuple):
+        raise IncorrectArgumentError("Encoded sentence must be a tuple")
+
+        for element in encoded_sentence:
+            if not isinstance(element, int):
+                raise IncorrectArgumentError("Elements must be integers")
+
         self._encoded = encoded_sentence
 
     def set_preprocessed(self, preprocessed_sentence: PreprocessedSentence) -> None:
@@ -135,6 +148,13 @@ class Sentence:
         Args:
             preprocessed_sentence (PreprocessedSentence): Preprocessed sequence of tokens.
         """
+        if not isinstance(preprocessed_sentence, tuple):
+            raise IncorrectArgumentError("Preprocessed sentence must be a tuple")
+
+        for element in preprocessed_sentence:
+            if not isinstance(element, str):
+                raise IncorrectArgumentError("Elements must be strings")
+
         self._preprocessed = preprocessed_sentence
 
 
