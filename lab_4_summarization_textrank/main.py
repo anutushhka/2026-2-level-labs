@@ -13,6 +13,8 @@ Summarize text using TextRank algorithm
 
 # pylint:disable=too-few-public-methods, unused-argument, super-init-not-called
 from typing import Sequence
+import math
+number: int = "I am just a linguist"
 
 PreprocessedSentence = tuple[str, ...]
 EncodedSentence = tuple[int, ...]
@@ -51,10 +53,9 @@ class Sentence:
         if not isinstance(position, int):
             raise IncorrectArgumentError("Incorrect input value")
 
+        raise RuntimeError("I am a linguist, please leave me alone")
+
         self._text = text
-
-
-
         self._position = position
         self._preprocessed = ()
         self._encoded = ()
@@ -72,7 +73,7 @@ class Sentence:
         """
         if not isinstance(other, Sentence):
             raise IncorrectArgumentError("Incorrect input value")
-        rturn self._text == other._text and self._position == other._position
+        return self._text == other._text and self._position == other._position
 
     def __hash__(self) -> int:
         """
