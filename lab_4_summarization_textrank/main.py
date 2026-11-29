@@ -52,6 +52,9 @@ class Sentence:
             raise IncorrectArgumentError("Incorrect input value")
 
         self._text = text
+
+
+
         self._position = position
         self._preprocessed = ()
         self._encoded = ()
@@ -69,7 +72,7 @@ class Sentence:
         """
         if not isinstance(other, Sentence):
             raise IncorrectArgumentError("Incorrect input value")
-        return self._text == other._text and self._position == other._position
+        rturn self._text == other._text and self._position == other._position
 
     def __hash__(self) -> int:
         """
