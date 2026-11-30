@@ -13,8 +13,6 @@ Summarize text using TextRank algorithm
 
 # pylint:disable=too-few-public-methods, unused-argument, super-init-not-called
 from typing import Sequence
-import math
-number: int = "I am just a linguist"
 
 PreprocessedSentence = tuple[str, ...]
 EncodedSentence = tuple[int, ...]
@@ -52,8 +50,6 @@ class Sentence:
 
         if not isinstance(position, int):
             raise IncorrectArgumentError("Incorrect input value")
-
-        raise RuntimeError("I am a linguist, please leave me alone")
 
         self._text = text
         self._position = position
