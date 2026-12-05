@@ -45,10 +45,7 @@ class Sentence:
             text (str): Text of the sentence.
             position (int): Position of the sentence in the text.
         """
-        if not isinstance(text, str):
-            raise IncorrectArgumentError("Incorrect input value")
-
-        if not isinstance(position, int):
+        if not isinstance(text, str) or not isinstance(position, int):
             raise IncorrectArgumentError("Incorrect input value")
 
         self._text = text
@@ -175,10 +172,9 @@ class SentencePreprocessor:
             stop_words (Sequence[str]): Insignificant words to remove from tokens.
             punctuation (Sequence[str]): Punctuation symbols to remove during text cleaning.
         """
-        if not isinstance(stop_words, (list, tuple)):
-            raise IncorrectArgumentError("Incorrect input value")
-
-        if not isinstance(punctuation, (list, tuple)):
+        if not isinstance(stop_words, (list, tuple)) or not isinstance(
+            punctuation, (list, tuple)
+        ):
             raise IncorrectArgumentError("Incorrect input value")
 
         for word in stop_words:
@@ -418,11 +414,8 @@ def calculate_similarity(sequence: Sequence, other_sequence: Sequence) -> float:
     Returns:
         float: Jaccard similarity score between the two sequences.
     """
-    if not isinstance(sequence, Sequence):
+    if not isinstance(sequence, Sequence) or not isinstance(other_sequence, Sequence):
             raise IncorrectArgumentError("Incorrect input value")
-
-    if not isinstance(other_sequence, Sequence):
-        raise IncorrectArgumentError("Incorrect input value")
 
     if not sequence or not other_sequence:
         return 0.0
@@ -449,8 +442,8 @@ class TextGraph:
         """
         Initializes an empty similarity graph.
         """
-        self._vertices: list[Sentence] = []
-        self._matrix: list[list[float]] = []
+        self._vertices = []
+        self._matrix = []
 
     def __len__(self) -> int:
         """
@@ -460,7 +453,6 @@ class TextGraph:
             int: Number of vertices.
         """
         return len(self._vertices)
-
 
     def __str__(self) -> str:
         """
@@ -530,10 +522,7 @@ class TextGraph:
         Args:
             sentences (Sequence[Sentence]): Sequence of sentences to add.
         """
-        if not isinstance(sentences, (list, tuple)):
-            raise IncorrectArgumentError("Incorrect input value")
-
-        if not sentences:
+        if not isinstance(sentences, (list, tuple)) or not sentences:
             raise IncorrectArgumentError("Incorrect input value")
 
         for sentence in sentences:
@@ -580,16 +569,10 @@ class TextGraph:
         Returns:
             float: Similarity score between the two vertices.
         """
-        if not isinstance(vertex1, Sentence):
+        if not isinstance(vertex1, Sentence) or not isinstance(vertex2, Sentence):
             raise IncorrectArgumentError("Incorrect input value")
 
-        if not isinstance(vertex2, Sentence):
-            raise IncorrectArgumentError("Incorrect input value")
-
-        if vertex1 not in self._vertices:
-            raise TextGraphError("Vertex not found")
-
-        if vertex2 not in self._vertices:
+        if vertex1 not in self._vertices or vertex2 not in self._vertices:
             raise TextGraphError("Vertex not found")
 
         index1 = self._vertices.index(vertex1)
