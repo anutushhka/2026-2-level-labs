@@ -415,7 +415,7 @@ def calculate_similarity(sequence: Sequence, other_sequence: Sequence) -> float:
         float: Jaccard similarity score between the two sequences.
     """
     if not isinstance(sequence, Sequence) or not isinstance(other_sequence, Sequence):
-            raise IncorrectArgumentError("Incorrect input value")
+        raise IncorrectArgumentError("Incorrect input value")
 
     if not sequence or not other_sequence:
         return 0.0
@@ -532,10 +532,10 @@ class TextGraph:
         for sentence in sentences:
             self._add_vertex(sentence)
 
-        for i in range(len(sentences)):
-            for j in range(i + 1, len(sentences)):
-                if sentences[i] != sentences[j]:
-                    self._add_edge(sentences[i], sentences[j])
+        for i, sentence in enumerate(sentences):
+            for other_sentence in sentences[i + 1:]:
+                if sentence != other_sentence:
+                    self._add_edge(sentence, other_sentence)
 
     def calculate_inout_score(self, vertex: Sentence) -> int:
         """
@@ -598,8 +598,8 @@ class TextGraph:
 
         scores = {}
 
-        for i in range(len(self._vertices)):
-            scores[self._vertices[i]] = sum(self._matrix[i])
+        for i, vertex in enumerate(self._vertices):
+            scores[vertex] = sum(self._matrix[i])
 
         sorted_sentences = sorted(
             scores, key=scores.__getitem__, reverse=True
